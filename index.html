@@ -1,23 +1,5 @@
 <!DOCTYPE html>
 
-<script src="config.js"></script>
-
-<script>
-	function formatDate(date) {
-		const day = date.getDate();
- 
-		let suffix = "th";
-		if (day % 10 === 1 && day % 100 !== 11) suffix = "st";
-		else if (day % 10 === 2 && day % 100 !== 12) suffix = "nd";
-		else if (day % 10 === 3 && day % 100 !== 13) suffix = "rd";
- 
-		const month = date.toLocaleString('en-GB', { month: 'long' });
- 
-		return `${day}${suffix} ${month}`;
-	}
- 
-</script>
-
 <html lang="en">
 
 	<head>
@@ -71,6 +53,32 @@
 
 	<body>
 
+		<script src="config.js"></script>
+
+		<script>
+
+			const d1 = CONFIG.d1;
+    		const d2 = CONFIG.d2;
+    		const d3 = CONFIG.d3;
+    		const d4 = CONFIG.d4;
+    		const d5 = CONFIG.d5;
+    		const expiry = new Date(CONFIG.expiry);
+			
+			function formatDate(date) {
+				const day = date.getDate();
+ 			
+				let suffix = "th";
+				if (day % 10 === 1 && day % 100 !== 11) suffix = "st";
+				else if (day % 10 === 2 && day % 100 !== 12) suffix = "nd";
+				else if (day % 10 === 3 && day % 100 !== 13) suffix = "rd";
+ 
+				const month = date.toLocaleString('en-GB', { month: 'long' });
+ 
+				return `${day}${suffix} ${month}`;
+			}
+ 
+		</script>
+
 		<div style="text-align:center;">
 
 		<img
@@ -105,7 +113,7 @@
           			border-radius:20px;
 				background:#305F72;
 				color:white;
-				border:1px solid #234757;"
+				border:1px solid #234757;">
 			</p>
 
 			<p style="text-align:center; margin-bottom:10px; font-size:18px; font-weight:500;">Enter the final destination</p>
@@ -154,7 +162,7 @@
 
 			<script>
 
-				document.getElementById('expiryDate').innerHTML = '<strong>'+'🚚 '+formatDate(expiry)+'<strong>';
+				document.getElementById('expiryDate').innerHTML = '<strong>'+'🚚 '+formatDate(expiry)+'</strong>';
 
 				function go() {
 					let pc1 = document.getElementById('pc1').value.trim();
