@@ -58,13 +58,12 @@
 		<script>
 
 			const d1 = CONFIG.d1;
-    		const d2 = CONFIG.d2;
-    		const d3 = CONFIG.d3;
-    		const d4 = CONFIG.d4;
-    		const d5 = CONFIG.d5;
-    		const expiry = new Date(CONFIG.expiry);
-		const nextDel = new Date(CONFIG.nextDel);
-
+    			const d2 = CONFIG.d2;
+    			const d3 = CONFIG.d3;
+    			const d4 = CONFIG.d4;
+    			const d5 = CONFIG.d5;
+    			const thisDel = new Date(CONFIG.thisDel);
+			const nextDel = new Date(CONFIG.nextDel);
 			
 			function formatDate(date) {
 				const day = date.getDate();
@@ -164,7 +163,7 @@
 
 			<script>
 
-				document.getElementById('expiryDate').innerHTML = '<strong>'+'🚚 '+formatDate(expiry)+'</strong>';
+				document.getElementById('expiryDate').innerHTML = '<strong>'+'🚚 '+formatDate(thisDel)+'</strong>';
 
 				function go() {
 					let pc1 = document.getElementById('pc1').value.trim();
@@ -191,18 +190,16 @@
 			today.setHours(0,0,0,0);
 			expiry.setHours(0,0,0,0);
 
-			if (today > expiry) {
+			if (today > thisDel) {
 
-				document.getElementById('expiryDate').innerHTML = '<strong>'+'🚚 '+formatDate(nextDel)+'</strong>';
-
-				const datePill = document.getElementById("expiryDate").outerHTML;
+				const datePill = document.getElementById('expiryDate').outerHTML;
 
     				document.getElementById("content").innerHTML =
         				datePill +
         				`
         				<div style="text-align:center; margin-top:40px;">
-            					<h1>Link Expired</h1>
-            					<p>The delivery date has passed.</p>
+            					<h1>Please try later</h1>
+            					<p>The next schedule is being prepared.</p>            					
         				</div>
     				`;
 			}
