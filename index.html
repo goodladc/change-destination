@@ -64,6 +64,17 @@
     			const d5 = CONFIG.d5;
     			const thisDel = new Date(CONFIG.thisDel);
 			const nextDel = new Date(CONFIG.nextDel);
+
+			const today = new Date();
+			today.setHours(0,0,0,0);
+			thisDel.setHours(0,0,0,0);
+
+			let dateDel;
+			if (today > thisDel) {
+    			dateDel = new Date(nextDel);
+			} else {
+    			dateDel = new Date(thisDel);
+			}
 			
 			function formatDate(date) {
 				const day = date.getDate();
@@ -163,7 +174,7 @@
 
 			<script>
 
-				document.getElementById('expiryDate').innerHTML = '<strong>'+'🚚 '+formatDate(thisDel)+'</strong>';
+				document.getElementById('expiryDate').innerHTML = '<strong>'+'🚚 '+formatDate(dateDel)+'</strong>';
 
 				function go() {
 					let pc1 = document.getElementById('pc1').value.trim();
@@ -185,10 +196,6 @@
 
 		<script>
 		// CHECK IF EXPIRY DATE HAS PASSED
-
-			const today = new Date();
-			today.setHours(0,0,0,0);
-			expiry.setHours(0,0,0,0);
 
 			if (today > thisDel) {
 
