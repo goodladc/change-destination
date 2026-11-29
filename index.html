@@ -63,6 +63,8 @@
     		const d4 = CONFIG.d4;
     		const d5 = CONFIG.d5;
     		const expiry = new Date(CONFIG.expiry);
+		const nextDel = new Date(CONFIG.nextDel);
+
 			
 			function formatDate(date) {
 				const day = date.getDate();
@@ -190,6 +192,8 @@
 			expiry.setHours(0,0,0,0);
 
 			if (today > expiry) {
+
+				document.getElementById('expiryDate').innerHTML = '<strong>'+'🚚 '+formatDate(nextDel)+'</strong>';
 
 				const datePill = document.getElementById("expiryDate").outerHTML;
 
